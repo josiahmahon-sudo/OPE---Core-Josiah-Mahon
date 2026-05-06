@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: "Plus Jakarta Sans", var(--font-geist-sans), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ─── Light Mode ─────────────────────────────────────────────────── */
+:root {
+  --background: oklch(0.972 0.006 250);
+  --foreground: oklch(0.175 0.025 255);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.025 255);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.175 0.025 255);
+
+  /* Vibrant indigo-blue primary */
+  --primary: oklch(0.52 0.22 263);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.945 0.012 255);
+  --secondary-foreground: oklch(0.25 0.025 255);
+
+  --muted: oklch(0.945 0.008 255);
+  --muted-foreground: oklch(0.52 0.025 255);
+
+  --accent: oklch(0.93 0.015 260);
+  --accent-foreground: oklch(0.25 0.025 255);
+
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.88 0.015 255);
+  --input: oklch(0.88 0.015 255);
+  --ring: oklch(0.52 0.22 263);
+
+  /* Vibrant, distinct chart palette */
+  --chart-1: oklch(0.52 0.22 263);   /* indigo blue */
+  --chart-2: oklch(0.64 0.18 200);   /* teal */
+  --chart-3: oklch(0.68 0.17 145);   /* green */
+  --chart-4: oklch(0.72 0.17 60);    /* amber */
+  --chart-5: oklch(0.60 0.20 20);    /* coral */
+
+  --radius: 0.75rem;
+
+  /* Sidebar — rich dark navy */
+  --sidebar: oklch(0.165 0.045 260);
+  --sidebar-foreground: oklch(0.90 0.015 255);
+  --sidebar-primary: oklch(0.72 0.16 263);
+  --sidebar-primary-foreground: oklch(0.165 0.045 260);
+  --sidebar-accent: oklch(0.24 0.055 260);
+  --sidebar-accent-foreground: oklch(0.93 0.015 255);
+  --sidebar-border: oklch(0.27 0.04 260);
+  --sidebar-ring: oklch(0.52 0.22 263);
+}
+
+/* ─── Dark Mode ──────────────────────────────────────────────────── */
+.dark {
+  --background: oklch(0.138 0.022 260);
+  --foreground: oklch(0.94 0.010 255);
+
+  --card: oklch(0.185 0.028 260);
+  --card-foreground: oklch(0.94 0.010 255);
+
+  --popover: oklch(0.185 0.028 260);
+  --popover-foreground: oklch(0.94 0.010 255);
+
+  /* Bright, punchy primary in dark mode */
+  --primary: oklch(0.65 0.22 263);
+  --primary-foreground: oklch(0.12 0.03 260);
+
+  --secondary: oklch(0.245 0.035 260);
+  --secondary-foreground: oklch(0.90 0.010 255);
+
+  --muted: oklch(0.225 0.028 260);
+  --muted-foreground: oklch(0.62 0.025 255);
+
+  --accent: oklch(0.245 0.040 260);
+  --accent-foreground: oklch(0.92 0.010 255);
+
+  --destructive: oklch(0.65 0.22 22);
+  --border: oklch(0.28 0.030 260);
+  --input: oklch(0.28 0.030 260);
+  --ring: oklch(0.65 0.22 263);
+
+  /* Brighter charts for dark bg */
+  --chart-1: oklch(0.65 0.22 263);
+  --chart-2: oklch(0.72 0.18 200);
+  --chart-3: oklch(0.74 0.17 145);
+  --chart-4: oklch(0.78 0.17 60);
+  --chart-5: oklch(0.70 0.20 20);
+
+  /* Sidebar stays dark navy (even darker in dark mode) */
+  --sidebar: oklch(0.120 0.030 260);
+  --sidebar-foreground: oklch(0.88 0.015 255);
+  --sidebar-primary: oklch(0.65 0.22 263);
+  --sidebar-primary-foreground: oklch(0.12 0.03 260);
+  --sidebar-accent: oklch(0.20 0.040 260);
+  --sidebar-accent-foreground: oklch(0.92 0.012 255);
+  --sidebar-border: oklch(0.22 0.030 260);
+  --sidebar-ring: oklch(0.65 0.22 263);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Display font for headings — loaded via Google Fonts <link> */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────── */
+@layer utilities {
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 1px 3px oklch(0 0 0 / 0.06),
+      0 4px 12px oklch(0 0 0 / 0.06);
+  }
+
+  .dark .card-shadow {
+    box-shadow:
+      0 1px 3px oklch(0 0 0 / 0.25),
+      0 4px 12px oklch(0 0 0 / 0.20);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.25);
+  }
+
+  /* ── Table row drill-down pop-out ───────────────────────────────── */
+  .table-row-hover {
+    @apply relative transition-all duration-150;
+    cursor: pointer;
+  }
+  .table-row-hover:hover {
+    @apply bg-accent/40;
+    box-shadow: inset 3px 0 0 var(--primary);
+    transform: translateX(2px);
+  }
+
+  /* ── KPI / stat card lift ──────────────────────────────────────── */
+  .stat-card-hover {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+  .stat-card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow:
+      0 4px 16px oklch(0 0 0 / 0.10),
+      0 8px 32px oklch(from var(--primary) l c h / 0.12);
+  }
+  .dark .stat-card-hover:hover {
+    box-shadow:
+      0 4px 16px oklch(0 0 0 / 0.35),
+      0 8px 32px oklch(from var(--primary) l c h / 0.20);
+  }
+}

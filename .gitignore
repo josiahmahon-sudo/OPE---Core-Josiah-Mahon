@@ -1,0 +1,4 @@
+# SQLite database (too large to commit)
+*.db
+*.sqlite
+*.sqlite3
